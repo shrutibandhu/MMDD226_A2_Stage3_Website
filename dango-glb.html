@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Explore the dango GLB model in an interactive 3D viewer."
+    >
+    <title>Dango — GLB Viewer</title>
+    <link rel="stylesheet" href="dango-glb.css">
+    <script
+      type="module"
+      src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"
+    ></script>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">花</span>
+          <span>little things</span>
+        </div>
+        <nav class="view-tabs" role="tablist" aria-label="Choose a dango view">
+          <button
+            id="model-tab"
+            class="view-tab"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="model-panel"
+            tabindex="0"
+          >
+            3D Model
+          </button>
+          <button
+            id="image-tab"
+            class="view-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="image-panel"
+            tabindex="-1"
+          >
+            Photo
+          </button>
+        </nav>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <p class="eyebrow">A sweet little moment</p>
+          <h1 id="page-title">Dango, in 3D</h1>
+          <p class="description">
+            Explore the 3D model or switch to the reference photo.
+          </p>
+        </section>
+
+        <section
+          id="model-panel"
+          class="view-panel"
+          role="tabpanel"
+          aria-labelledby="model-tab"
+          tabindex="0"
+        >
+          <div class="viewer-card" aria-label="Interactive dango model">
+            <model-viewer
+              id="dango-viewer"
+              src="assets/3d-models/dango.glb"
+              alt="Three pink dango on a skewer"
+              camera-controls
+              auto-rotate
+              auto-rotate-delay="1200"
+              rotation-per-second="20deg"
+              shadow-intensity="1"
+              exposure="1"
+              environment-image="neutral"
+              ar
+              loading="eager"
+            >
+              <span slot="progress-bar" aria-label="Loading model"></span>
+            </model-viewer>
+            <div class="viewer-hint" aria-hidden="true">
+              Drag to rotate · Scroll to zoom
+            </div>
+          </div>
+          <p id="viewer-status" class="status" role="status" aria-live="polite">
+            Loading the dango model…
+          </p>
+
+          <section class="details" aria-label="Model details">
+            <div class="detail">
+              <span class="detail-label">Object</span>
+              <span class="detail-value">Dango skewer</span>
+            </div>
+            <div class="detail">
+              <span class="detail-label">Format</span>
+              <span class="detail-value">GLB</span>
+            </div>
+            <div class="detail">
+              <span class="detail-label">Controls</span>
+              <span class="detail-value">Rotate · Zoom</span>
+            </div>
+          </section>
+        </section>
+
+        <section
+          id="image-panel"
+          class="view-panel"
+          role="tabpanel"
+          aria-labelledby="image-tab"
+          tabindex="0"
+          hidden
+        >
+          <figure class="image-card">
+            <img
+              src="assets/images/dango-Camera.png"
+              alt="Three pink dango on a skewer displayed on a counter in a kitchen"
+            >
+            <figcaption class="image-caption">
+              Dango in its kitchen scene
+            </figcaption>
+          </figure>
+          <p class="status">Reference image</p>
+        </section>
+      </main>
+
+      <footer>Made for a moment of calm.</footer>
+    </div>
+
+    <script>
+      const viewer = document.querySelector("#dango-viewer");
+      const status = document.querySelector("#viewer-status");
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+
+      function activateTab(tab, moveFocus = false) {
+        tabs.forEach((currentTab) => {
+          const selected = currentTab === tab;
+          currentTab.setAttribute("aria-selected", String(selected));
+          currentTab.tabIndex = selected ? 0 : -1;
+          document
+            .getElementById(currentTab.getAttribute("aria-controls"))
+            .toggleAttribute("hidden", !selected);
+        });
+
+        if (moveFocus) tab.focus();
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => activateTab(tab));
+        tab.addEventListener("keydown", (event) => {
+          let nextIndex;
+          if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+          if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+          if (event.key === "Home") nextIndex = 0;
+          if (event.key === "End") nextIndex = tabs.length - 1;
+          if (nextIndex === undefined) return;
+
+          event.preventDefault();
+          activateTab(tabs[nextIndex], true);
+        });
+      });
+
+      viewer.addEventListener("load", () => {
+        status.textContent = "Model ready — drag to rotate and scroll to zoom.";
+        status.dataset.state = "ready";
+      });
+
+      viewer.addEventListener("error", () => {
+        status.textContent =
+          "The model could not be loaded. Check that assets/3d-models/dango.glb exists and run this page from a local web server.";
+        status.dataset.state = "error";
+      });
+
+      window.setTimeout(() => {
+        if (status.dataset.state !== "ready" && status.dataset.state !== "error") {
+          status.textContent =
+            "The 3D viewer is taking longer than expected to start. Check your internet connection and browser support, then reload.";
+          status.dataset.state = "error";
+        }
+      }, 12000);
+    </script>
+  </body>
+</html>
