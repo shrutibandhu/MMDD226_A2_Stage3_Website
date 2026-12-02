@@ -5,9 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="Explore the dango GLB model in an interactive 3D viewer."
+      content="Meet Sakura Dango: a soft, joyful Japanese sweet. Explore the new launch in 3D."
     >
-    <title>Dango — GLB Viewer</title>
+    <meta name="theme-color" content="#fff9f7">
+    <title>Sakura Dango — A little joy, on a stick</title>
+    <link rel="preconnect" href="https://ajax.googleapis.com">
     <link rel="stylesheet" href="dango-glb.css">
     <script
       type="module"
@@ -16,139 +18,261 @@
   </head>
   <body>
     <div class="page">
-      <header>
-        <div class="brand">
-          <span class="brand-mark" aria-hidden="true">花</span>
-          <span>little things</span>
-        </div>
-        <nav class="view-tabs" role="tablist" aria-label="Choose a dango view">
-          <button
-            id="model-tab"
-            class="view-tab"
-            type="button"
-            role="tab"
-            aria-selected="true"
-            aria-controls="model-panel"
-            tabindex="0"
-          >
-            3D Model
-          </button>
-          <button
-            id="image-tab"
-            class="view-tab"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            aria-controls="image-panel"
-            tabindex="-1"
-          >
-            Photo
-          </button>
-        </nav>
+      <header class="site-header">
+        <a class="brand" href="#" aria-label="Sakura Bites home">
+          <img src="assets/images/logo.jpeg" alt="Sakura Bites — Taste Japan, One Bite at a Time">
+        </a>
+        <a class="header-note" href="#product-stage"><span aria-hidden="true">✳</span> A taste of spring</a>
       </header>
 
       <main>
-        <section class="intro" aria-labelledby="page-title">
-          <p class="eyebrow">A sweet little moment</p>
-          <h1 id="page-title">Dango, in 3D</h1>
-          <p class="description">
-            Explore the 3D model or switch to the reference photo.
-          </p>
+        <section class="brand-hero" aria-label="Discover Japanese snacks and desserts">
+          <img
+            src="assets/images/hero_banner.jpeg"
+            alt="Discover Japanese snacks and desserts: a springtime table of dango, mochi and other Japanese sweets"
+          >
+          <div class="hero-edition"><span>THE SAKURA BITES</span><strong>Spring<br>collection <i>✳</i></strong></div>
         </section>
 
-        <section
-          id="model-panel"
-          class="view-panel"
-          role="tabpanel"
-          aria-labelledby="model-tab"
-          tabindex="0"
-        >
-          <div class="viewer-card" aria-label="Interactive dango model">
-            <model-viewer
-              id="dango-viewer"
-              src="assets/3d-models/dango.glb"
-              alt="Three pink dango on a skewer"
-              camera-controls
-              auto-rotate
-              auto-rotate-delay="1200"
-              rotation-per-second="20deg"
-              shadow-intensity="1"
-              exposure="1"
-              environment-image="neutral"
-              ar
-              loading="eager"
-            >
-              <span slot="progress-bar" aria-label="Loading model"></span>
-            </model-viewer>
-            <div class="viewer-hint" aria-hidden="true">
-              Drag to rotate · Scroll to zoom
+        <nav class="chapter-nav" aria-label="Explore the Sakura Dango launch">
+          <button class="chapter-button is-active" type="button" data-chapter="debut" aria-pressed="true">The debut</button>
+          <button class="chapter-button" type="button" data-chapter="craft" aria-pressed="false">Made with care</button>
+          <button class="chapter-button" type="button" data-chapter="flavours" aria-pressed="false">A trio of joy</button>
+          <button class="chapter-button" type="button" data-chapter="ritual" aria-pressed="false">The little ritual</button>
+          <button class="chapter-button" type="button" data-chapter="closeup" aria-pressed="false">Take a closer look</button>
+        </nav>
+
+        <section class="launch" aria-labelledby="launch-title">
+          <div class="story">
+            <p class="eyebrow"><span class="eyebrow-line"></span> A new little favourite · 春の味</p>
+            <p class="chapter-count" id="chapter-count">01 <span>/ 05</span></p>
+            <h1 id="launch-title">A little joy,<br><em>on a stick.</em></h1>
+            <p class="story-copy" id="story-copy">
+              Say hello to Sakura Dango: three soft, pillowy bites inspired by hanami season and made for sharing a slower moment.
+            </p>
+            <div class="story-foot">
+              <span class="story-index" id="story-index">THE SPRING DROP</span>
+              <span class="story-divider"></span>
+              <span class="story-note" id="story-note">A classic, with a little Sakura Bites magic.</span>
+            </div>
+            <a class="discover-link" href="#product-stage">Discover your first bite <span aria-hidden="true">↘</span></a>
+          </div>
+
+          <div class="product-stage" id="product-stage" data-chapter="debut">
+            <div class="stage-wash" aria-hidden="true"></div>
+            <span class="stage-shimmer" aria-hidden="true"></span>
+            <span class="stage-orbit orbit-one" aria-hidden="true"></span>
+            <span class="stage-orbit orbit-two" aria-hidden="true"></span>
+            <span class="stage-stamp"><span>SAKURA</span><strong>春</strong><span>LIMITED DROP</span></span>
+            <div class="stage-label"><span class="live-dot"></span><span id="stage-label">Meet the spring drop</span></div>
+            <div class="product-media">
+              <span class="stage-light" aria-hidden="true"></span>
+              <model-viewer
+                id="dango-viewer"
+                src="assets/3d-models/dango.glb"
+                alt="Three soft pink dango on a skewer"
+                camera-controls
+                auto-rotate
+                auto-rotate-delay="900"
+                rotation-per-second="16deg"
+                shadow-intensity="1"
+                exposure="1"
+                environment-image="neutral"
+                camera-orbit="0deg 75deg 96%"
+                loading="eager"
+              >
+                <span slot="progress-bar" class="model-progress" aria-label="Loading model"></span>
+              </model-viewer>
+              <img
+                class="product-photo"
+                id="product-photo"
+                src="assets/images/product_view_dango_1.png"
+                alt="Sakura pink dango on a skewer, styled on a display stand"
+                role="button"
+                tabindex="0"
+                aria-label="Toggle close-up on the Sakura Dango photo"
+                aria-pressed="false"
+                hidden
+              >
+            </div>
+            <p class="drag-hint"><span aria-hidden="true">⤺</span> Drag to explore · Scroll to zoom</p>
+            <div class="stage-bottom">
+              <span>01 — 03</span><span class="stage-bottom-line"></span><span>THREE LITTLE BITES</span>
             </div>
           </div>
-          <p id="viewer-status" class="status" role="status" aria-live="polite">
-            Loading the dango model…
-          </p>
-
-          <section class="details" aria-label="Model details">
-            <div class="detail">
-              <span class="detail-label">Object</span>
-              <span class="detail-value">Dango skewer</span>
-            </div>
-            <div class="detail">
-              <span class="detail-label">Format</span>
-              <span class="detail-value">GLB</span>
-            </div>
-            <div class="detail">
-              <span class="detail-label">Controls</span>
-              <span class="detail-value">Rotate · Zoom</span>
-            </div>
-          </section>
         </section>
 
-        <section
-          id="image-panel"
-          class="view-panel"
-          role="tabpanel"
-          aria-labelledby="image-tab"
-          tabindex="0"
-          hidden
-        >
-          <figure class="image-card">
-            <img
-              src="assets/images/dango-Camera.png"
-              alt="Three pink dango on a skewer displayed on a counter in a kitchen"
-            >
-            <figcaption class="image-caption">
-              Dango in its kitchen scene
-            </figcaption>
-          </figure>
-          <p class="status">Reference image</p>
+        <section class="product-notes" aria-label="Dango highlights">
+          <p><span class="note-number">01</span><span><strong>Soft, soft, soft</strong><small>Chewy rice-dough comfort</small></span></p>
+          <p><span class="note-number">02</span><span><strong>Made for sharing</strong><small>Three bites, one happy moment</small></span></p>
+          <p><span class="note-number">03</span><span><strong>A hint of spring</strong><small>Blush pink, bright-hearted</small></span></p>
+          <span class="notes-aside">A SMALL SWEETNESS, MADE TO STAY WITH YOU <span aria-hidden="true">↗</span></span>
         </section>
+
       </main>
 
-      <footer>Made for a moment of calm.</footer>
+      <footer class="site-footer">
+        <a class="footer-brand" href="#">SAKURA BITES <span aria-hidden="true">✿</span></a>
+        <p>Made for a moment of calm. Best enjoyed together.</p>
+        <span>春をひとくち · A little taste of spring</span>
+      </footer>
     </div>
 
     <script>
+      const chapters = {
+        debut: {
+          number: "01",
+          title: "A little joy,<br><em>on a stick.</em>",
+          copy: "Say hello to Sakura Dango: three soft, pillowy bites inspired by hanami season and made for sharing a slower moment.",
+          index: "THE SPRING DROP",
+          note: "A classic, with a little Sakura Bites magic.",
+          label: "Meet the spring drop",
+          orbit: "0deg 75deg 96%"
+        },
+        craft: {
+          number: "02",
+          title: "Softness is<br><em>an art.</em>",
+          copy: "Our dango begins with gentle hands and simple ingredients. The result is a tender, satisfyingly chewy bite with a lovely little bounce.",
+          index: "THE CARE IN EVERY BITE",
+          note: "Thoughtfully shaped. Happily shared.",
+          label: "A closer look at the craft",
+          orbit: "48deg 62deg 78%"
+        },
+        flavours: {
+          number: "03",
+          title: "Three bites.<br><em>One little joy.</em>",
+          copy: "Pillowy, delicate, and just sweet enough. A soft blush hue makes this springtime classic feel right at home on your table.",
+          index: "THE SAKURA TRIO",
+          note: "A taste of spring in every soft bite.",
+          label: "Three bites of spring",
+          orbit: "155deg 82deg 92%"
+        },
+        ritual: {
+          number: "04",
+          title: "Pass the skewer.<br><em>Stay awhile.</em>",
+          copy: "Dango is more than a treat; it is a reason to gather. Bring it to a picnic, pour the tea, and let the conversation linger.",
+          index: "THE HANAMI MOMENT",
+          note: "A little sweetness tastes better together.",
+          label: "Made for a moment together",
+          orbit: "278deg 65deg 88%"
+        },
+        closeup: {
+          number: "05",
+          title: "A little closer<br><em>to lovely.</em>",
+          copy: "That soft pink, the gentle curves, the satisfying trio. Take in the details, then explore the other chapters to see your new favourite turn in the light.",
+          index: "THE DETAILS",
+          note: "Small details. A very big soft spot.",
+          label: "The Sakura Dango, up close",
+          orbit: "0deg 74deg 72%",
+          view: "photo"
+        }
+      };
+
       const viewer = document.querySelector("#dango-viewer");
-      const status = document.querySelector("#viewer-status");
-      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const photo = document.querySelector("#product-photo");
+      const stage = document.querySelector("#product-stage");
+      const story = document.querySelector(".story");
+      const storyCopy = document.querySelector("#story-copy");
+      const tabs = Array.from(document.querySelectorAll(".chapter-button"));
+      const status = document.querySelector("#stage-label");
+      let lightTimer;
+      let shimmerTimer;
+      let textTimer;
 
-      function activateTab(tab, moveFocus = false) {
-        tabs.forEach((currentTab) => {
-          const selected = currentTab === tab;
-          currentTab.setAttribute("aria-selected", String(selected));
-          currentTab.tabIndex = selected ? 0 : -1;
-          document
-            .getElementById(currentTab.getAttribute("aria-controls"))
-            .toggleAttribute("hidden", !selected);
-        });
-
-        if (moveFocus) tab.focus();
+      function addRipple(element, x, y, className) {
+        const ripple = document.createElement("span");
+        ripple.className = className;
+        ripple.style.left = `${x}px`;
+        ripple.style.top = `${y}px`;
+        element.append(ripple);
+        window.setTimeout(() => ripple.remove(), 750);
       }
 
-      tabs.forEach((tab, index) => {
-        tab.addEventListener("click", () => activateTab(tab));
-        tab.addEventListener("keydown", (event) => {
+      function setView(view) {
+        const showPhoto = view === "photo";
+        viewer.hidden = showPhoto;
+        photo.hidden = !showPhoto;
+        stage.classList.toggle("showing-photo", showPhoto);
+        photo.classList.remove("is-zoomed");
+        photo.setAttribute("aria-pressed", "false");
+        stage.classList.remove("photo-zoomed");
+      }
+
+      function pulseCopy() {
+        story.classList.add("is-interacting");
+        window.clearTimeout(textTimer);
+        textTimer = window.setTimeout(() => {
+          story.classList.remove("is-interacting");
+        }, 850);
+      }
+
+      function burstSparkles(x, y) {
+        for (let index = 0; index < 8; index += 1) {
+          const angle = (Math.PI * 2 * index) / 8;
+          const distance = 28 + (index % 3) * 14;
+          const sparkle = document.createElement("span");
+          sparkle.className = "stage-sparkle";
+          sparkle.textContent = index % 2 === 0 ? "✦" : "✧";
+          sparkle.style.left = `${x}px`;
+          sparkle.style.top = `${y}px`;
+          sparkle.style.setProperty("--sparkle-x", `${Math.cos(angle) * distance}px`);
+          sparkle.style.setProperty("--sparkle-y", `${Math.sin(angle) * distance}px`);
+          sparkle.style.setProperty(
+            "--sparkle-color",
+            index % 2 === 0 ? "var(--marigold)" : "var(--pink)"
+          );
+          sparkle.style.animationDelay = `${(index % 4) * 25}ms`;
+          stage.append(sparkle);
+          window.setTimeout(() => sparkle.remove(), 1000);
+        }
+      }
+
+      function triggerInteractionEffects(x, y) {
+        addRipple(stage, x, y, "stage-ripple");
+        burstSparkles(x, y);
+        stage.classList.remove("is-shimmering");
+        void stage.offsetWidth;
+        stage.classList.add("is-shimmering");
+        window.clearTimeout(shimmerTimer);
+        shimmerTimer = window.setTimeout(() => {
+          stage.classList.remove("is-shimmering");
+        }, 1100);
+        illuminateStage();
+        pulseCopy();
+      }
+
+      function activateChapter(button) {
+        const chapter = chapters[button.dataset.chapter];
+        const buttonBounds = button.getBoundingClientRect();
+        addRipple(button, buttonBounds.width / 2, buttonBounds.height / 2, "nav-ripple");
+        const stageBounds = stage.getBoundingClientRect();
+        triggerInteractionEffects(stageBounds.width / 2, stageBounds.height / 2);
+        stage.dataset.chapter = button.dataset.chapter;
+        tabs.forEach((tab) => {
+          const selected = tab === button;
+          tab.classList.toggle("is-active", selected);
+          tab.setAttribute("aria-pressed", String(selected));
+        });
+
+        document.querySelector("#chapter-count").innerHTML = `${chapter.number} <span>/ 05</span>`;
+        document.querySelector("#launch-title").innerHTML = chapter.title;
+        storyCopy.textContent = chapter.copy;
+        document.querySelector("#story-index").textContent = chapter.index;
+        document.querySelector("#story-note").textContent = chapter.note;
+        status.textContent = chapter.label;
+        viewer.setAttribute("camera-orbit", chapter.orbit);
+        setView(chapter.view || "3d");
+
+        stage.classList.remove("chapter-arrival");
+        story.classList.remove("story-arrival");
+        void stage.offsetWidth;
+        stage.classList.add("chapter-arrival");
+        story.classList.add("story-arrival");
+      }
+
+      tabs.forEach((button, index) => {
+        button.addEventListener("click", () => activateChapter(button));
+        button.addEventListener("keydown", (event) => {
           let nextIndex;
           if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
           if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
@@ -157,28 +281,86 @@
           if (nextIndex === undefined) return;
 
           event.preventDefault();
-          activateTab(tabs[nextIndex], true);
+          tabs[nextIndex].focus();
+          activateChapter(tabs[nextIndex]);
         });
       });
 
+      function updateLightPosition(event) {
+        const target = stage.classList.contains("showing-photo") ? photo : viewer;
+        const bounds = target.getBoundingClientRect();
+        const x = event.clientX - bounds.left;
+        const y = event.clientY - bounds.top;
+        stage.style.setProperty("--light-x", `${x}px`);
+        stage.style.setProperty("--light-y", `${y}px`);
+      }
+
+      function illuminateStage() {
+        stage.classList.add("is-illuminated");
+        if (!photo.hidden) {
+          viewer.setAttribute("exposure", "1.35");
+          viewer.setAttribute("shadow-intensity", "1.6");
+        }
+        window.clearTimeout(lightTimer);
+        lightTimer = window.setTimeout(() => {
+          stage.classList.remove("is-illuminated");
+          viewer.setAttribute("exposure", "1");
+          viewer.setAttribute("shadow-intensity", "1");
+        }, 900);
+      }
+
+      viewer.addEventListener("pointermove", updateLightPosition);
+      viewer.addEventListener("pointerdown", (event) => {
+        updateLightPosition(event);
+        const bounds = stage.getBoundingClientRect();
+        triggerInteractionEffects(
+          event.clientX - bounds.left,
+          event.clientY - bounds.top
+        );
+      });
+
+      viewer.addEventListener("camera-change", (event) => {
+        if (event.detail && event.detail.source === "user-interaction") {
+          illuminateStage();
+          pulseCopy();
+        }
+      });
+
+      photo.addEventListener("pointermove", updateLightPosition);
+      photo.addEventListener("click", (event) => {
+        const bounds = stage.getBoundingClientRect();
+        const x = event.detail === 0 ? bounds.width / 2 : event.clientX - bounds.left;
+        const y = event.detail === 0 ? bounds.height / 2 : event.clientY - bounds.top;
+        const zoomed = photo.classList.toggle("is-zoomed");
+        photo.setAttribute("aria-pressed", String(zoomed));
+        stage.classList.toggle("photo-zoomed", zoomed);
+        triggerInteractionEffects(x, y);
+      });
+      photo.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        photo.click();
+      });
+
+      document.body.addEventListener("pointerdown", (event) => {
+        if (event.target.closest("button, model-viewer, .product-photo")) return;
+        const ripple = document.createElement("span");
+        ripple.className = "page-ripple";
+        ripple.style.left = `${event.clientX}px`;
+        ripple.style.top = `${event.clientY}px`;
+        document.body.append(ripple);
+        window.setTimeout(() => ripple.remove(), 750);
+      });
+
       viewer.addEventListener("load", () => {
-        status.textContent = "Model ready — drag to rotate and scroll to zoom.";
-        status.dataset.state = "ready";
+        status.textContent = "The Sakura Dango, ready to explore";
+        viewer.dataset.state = "ready";
       });
 
       viewer.addEventListener("error", () => {
-        status.textContent =
-          "The model could not be loaded. Check that assets/3d-models/dango.glb exists and run this page from a local web server.";
-        status.dataset.state = "error";
+        status.textContent = "The 3D model could not load. Check your connection and try again.";
+        viewer.dataset.state = "error";
       });
-
-      window.setTimeout(() => {
-        if (status.dataset.state !== "ready" && status.dataset.state !== "error") {
-          status.textContent =
-            "The 3D viewer is taking longer than expected to start. Check your internet connection and browser support, then reload.";
-          status.dataset.state = "error";
-        }
-      }, 12000);
     </script>
   </body>
 </html>
