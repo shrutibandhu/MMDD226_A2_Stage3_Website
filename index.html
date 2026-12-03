@@ -9,12 +9,17 @@
     >
     <meta name="theme-color" content="#fff9f7">
     <title>Sakura Dango — A little joy, on a stick</title>
-    <link rel="preconnect" href="https://ajax.googleapis.com">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <link rel="stylesheet" href="dango-glb.css">
-    <script
-      type="module"
-      src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"
-    ></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="dango-scene-viewer.js"></script>
   </head>
   <body>
     <div class="page">
@@ -38,26 +43,10 @@
           <button class="chapter-button is-active" type="button" data-chapter="debut" aria-pressed="true">The debut</button>
           <button class="chapter-button" type="button" data-chapter="craft" aria-pressed="false">Made with care</button>
           <button class="chapter-button" type="button" data-chapter="flavours" aria-pressed="false">A trio of joy</button>
-          <button class="chapter-button" type="button" data-chapter="ritual" aria-pressed="false">The little ritual</button>
           <button class="chapter-button" type="button" data-chapter="closeup" aria-pressed="false">Take a closer look</button>
         </nav>
 
         <section class="launch" aria-labelledby="launch-title">
-          <div class="story">
-            <p class="eyebrow"><span class="eyebrow-line"></span> A new little favourite · 春の味</p>
-            <p class="chapter-count" id="chapter-count">01 <span>/ 05</span></p>
-            <h1 id="launch-title">A little joy,<br><em>on a stick.</em></h1>
-            <p class="story-copy" id="story-copy">
-              Say hello to Sakura Dango: three soft, pillowy bites inspired by hanami season and made for sharing a slower moment.
-            </p>
-            <div class="story-foot">
-              <span class="story-index" id="story-index">THE SPRING DROP</span>
-              <span class="story-divider"></span>
-              <span class="story-note" id="story-note">A classic, with a little Sakura Bites magic.</span>
-            </div>
-            <a class="discover-link" href="#product-stage">Discover your first bite <span aria-hidden="true">↘</span></a>
-          </div>
-
           <div class="product-stage" id="product-stage" data-chapter="debut">
             <div class="stage-wash" aria-hidden="true"></div>
             <span class="stage-shimmer" aria-hidden="true"></span>
@@ -65,12 +54,13 @@
             <span class="stage-orbit orbit-two" aria-hidden="true"></span>
             <span class="stage-stamp"><span>SAKURA</span><strong>春</strong><span>LIMITED DROP</span></span>
             <div class="stage-label"><span class="live-dot"></span><span id="stage-label">Meet the spring drop</span></div>
+            <button class="spin-toggle" id="spin-toggle" type="button" aria-label="Pause model rotation">Pause spin</button>
             <div class="product-media">
               <span class="stage-light" aria-hidden="true"></span>
-              <model-viewer
+              <dango-scene-viewer
                 id="dango-viewer"
-                src="assets/3d-models/dango.glb"
-                alt="Three soft pink dango on a skewer"
+                src="assets/3d-models/more_dangos.glb"
+                alt="Japanese dango display"
                 camera-controls
                 auto-rotate
                 auto-rotate-delay="900"
@@ -78,11 +68,11 @@
                 shadow-intensity="1"
                 exposure="1"
                 environment-image="neutral"
-                camera-orbit="0deg 75deg 96%"
+                camera-orbit="0deg 52deg 70%"
                 loading="eager"
               >
-                <span slot="progress-bar" class="model-progress" aria-label="Loading model"></span>
-              </model-viewer>
+                <span class="scene-progress" role="status">Loading interactive 3D model…</span>
+              </dango-scene-viewer>
               <img
                 class="product-photo"
                 id="product-photo"
@@ -95,10 +85,25 @@
                 hidden
               >
             </div>
-            <p class="drag-hint"><span aria-hidden="true">⤺</span> Drag to explore · Scroll to zoom</p>
+            <p class="drag-hint"><span aria-hidden="true">⤺</span> Drag to orbit · Scroll to zoom · Hover or tap a dango for its flavour</p>
             <div class="stage-bottom">
               <span>01 — 03</span><span class="stage-bottom-line"></span><span>THREE LITTLE BITES</span>
             </div>
+          </div>
+
+          <div class="story">
+            <p class="eyebrow"><span class="eyebrow-line"></span> A new little favourite · 春の味</p>
+            <p class="chapter-count" id="chapter-count">01 <span>/ 04</span></p>
+            <h1 id="launch-title">A little joy,<br><em>on a stick.</em></h1>
+            <p class="story-copy" id="story-copy">
+              Say hello to Sakura Dango: three soft, pillowy bites inspired by hanami season and made for sharing a slower moment.
+            </p>
+            <div class="story-foot">
+              <span class="story-index" id="story-index">THE SPRING DROP</span>
+              <span class="story-divider"></span>
+              <span class="story-note" id="story-note">A classic, with a little Sakura Bites magic.</span>
+            </div>
+            <a class="discover-link" href="#product-stage">Discover your first bite <span aria-hidden="true">↘</span></a>
           </div>
         </section>
 
@@ -127,7 +132,8 @@
           index: "THE SPRING DROP",
           note: "A classic, with a little Sakura Bites magic.",
           label: "Meet the spring drop",
-          orbit: "0deg 75deg 96%"
+          orbit: "0deg 52deg 70%",
+          model: "assets/3d-models/more_dangos.glb"
         },
         craft: {
           number: "02",
@@ -136,7 +142,8 @@
           index: "THE CARE IN EVERY BITE",
           note: "Thoughtfully shaped. Happily shared.",
           label: "A closer look at the craft",
-          orbit: "48deg 62deg 78%"
+          orbit: "48deg 62deg 78%",
+          model: "assets/3d-models/dango_shop.glb"
         },
         flavours: {
           number: "03",
@@ -145,19 +152,11 @@
           index: "THE SAKURA TRIO",
           note: "A taste of spring in every soft bite.",
           label: "Three bites of spring",
-          orbit: "155deg 82deg 92%"
-        },
-        ritual: {
-          number: "04",
-          title: "Pass the skewer.<br><em>Stay awhile.</em>",
-          copy: "Dango is more than a treat; it is a reason to gather. Bring it to a picnic, pour the tea, and let the conversation linger.",
-          index: "THE HANAMI MOMENT",
-          note: "A little sweetness tastes better together.",
-          label: "Made for a moment together",
-          orbit: "278deg 65deg 88%"
+          orbit: "155deg 82deg 92%",
+          model: "assets/3d-models/dangos.glb"
         },
         closeup: {
-          number: "05",
+          number: "04",
           title: "A little closer<br><em>to lovely.</em>",
           copy: "That soft pink, the gentle curves, the satisfying trio. Take in the details, then explore the other chapters to see your new favourite turn in the light.",
           index: "THE DETAILS",
@@ -175,6 +174,7 @@
       const storyCopy = document.querySelector("#story-copy");
       const tabs = Array.from(document.querySelectorAll(".chapter-button"));
       const status = document.querySelector("#stage-label");
+      const spinToggle = document.querySelector("#spin-toggle");
       let lightTimer;
       let shimmerTimer;
       let textTimer;
@@ -192,10 +192,19 @@
         const showPhoto = view === "photo";
         viewer.hidden = showPhoto;
         photo.hidden = !showPhoto;
+        spinToggle.hidden = showPhoto;
         stage.classList.toggle("showing-photo", showPhoto);
         photo.classList.remove("is-zoomed");
         photo.setAttribute("aria-pressed", "false");
         stage.classList.remove("photo-zoomed");
+      }
+
+      function syncSpinToggle(enabled) {
+        spinToggle.textContent = enabled ? "Pause spin" : "Resume spin";
+        spinToggle.setAttribute(
+          "aria-label",
+          enabled ? "Pause model rotation" : "Resume model rotation"
+        );
       }
 
       function pulseCopy() {
@@ -254,13 +263,18 @@
           tab.setAttribute("aria-pressed", String(selected));
         });
 
-        document.querySelector("#chapter-count").innerHTML = `${chapter.number} <span>/ 05</span>`;
+        document.querySelector("#chapter-count").innerHTML = `${chapter.number} <span>/ 04</span>`;
         document.querySelector("#launch-title").innerHTML = chapter.title;
         storyCopy.textContent = chapter.copy;
         document.querySelector("#story-index").textContent = chapter.index;
         document.querySelector("#story-note").textContent = chapter.note;
         status.textContent = chapter.label;
         viewer.setAttribute("camera-orbit", chapter.orbit);
+        const model = chapter.model || "assets/3d-models/dango.glb";
+        if (viewer.getAttribute("src") !== model) {
+          viewer.dataset.state = "loading";
+          viewer.setAttribute("src", model);
+        }
         setView(chapter.view || "3d");
 
         stage.classList.remove("chapter-arrival");
@@ -326,6 +340,38 @@
         }
       });
 
+      viewer.addEventListener("surface-hover", (event) => {
+        status.textContent = event.detail.flavor
+          ? `Tap for ${event.detail.flavor.name} · ${event.detail.flavor.note}`
+          : `A little glow on ${event.detail.label}`;
+      });
+
+      viewer.addEventListener("surface-leave", () => {
+        if (
+          status.textContent.startsWith("A little glow on ") ||
+          status.textContent.startsWith("Tap for ")
+        ) {
+          status.textContent = "The Sakura Dango, ready to explore";
+        }
+      });
+
+      viewer.addEventListener("surface-select", (event) => {
+        status.textContent = event.detail.flavor
+          ? `${event.detail.flavor.name} · ${event.detail.flavor.note}`
+          : `A sparkle for ${event.detail.label}`;
+        illuminateStage();
+        pulseCopy();
+      });
+
+      viewer.addEventListener("auto-rotate-change", (event) => {
+        status.textContent = event.detail.enabled
+          ? "The dango is gently turning again"
+          : "The dango is paused for a closer look";
+        syncSpinToggle(event.detail.enabled);
+      });
+
+      spinToggle.addEventListener("click", () => viewer.toggleAutoRotate());
+
       photo.addEventListener("pointermove", updateLightPosition);
       photo.addEventListener("click", (event) => {
         const bounds = stage.getBoundingClientRect();
@@ -343,7 +389,7 @@
       });
 
       document.body.addEventListener("pointerdown", (event) => {
-        if (event.target.closest("button, model-viewer, .product-photo")) return;
+        if (event.target.closest("button, dango-scene-viewer, .product-photo")) return;
         const ripple = document.createElement("span");
         ripple.className = "page-ripple";
         ripple.style.left = `${event.clientX}px`;
@@ -354,6 +400,7 @@
 
       viewer.addEventListener("load", () => {
         status.textContent = "The Sakura Dango, ready to explore";
+        syncSpinToggle(viewer.controls.autoRotate);
         viewer.dataset.state = "ready";
       });
 
