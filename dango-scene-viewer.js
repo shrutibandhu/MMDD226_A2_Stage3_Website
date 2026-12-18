@@ -48,6 +48,16 @@ class DangoSceneViewer extends HTMLElement {
 
     this.resizeObserver = new ResizeObserver(() => this.resize());
     this.resizeObserver.observe(this);
+    this.visibilityObserver = new IntersectionObserver(
+      ([entry]) => {
+        this.inViewport = entry.isIntersecting;
+        if (this.inViewport && !this.frameId) {
+          this.frameId = requestAnimationFrame(() => this.renderFrame());
+        }
+      },
+      { rootMargin: "200px 0px" }
+    );
+    this.visibilityObserver.observe(this);
     this.addEventListener("pointermove", (event) => this.moveInteractionLight(event));
     this.addEventListener("pointerdown", (event) => {
       this.pointerDownPosition = { x: event.clientX, y: event.clientY };
@@ -346,7 +356,9 @@ class DangoSceneViewer extends HTMLElement {
   surfaceLabel(object) {
     const model = this.modelFileName();
     if (model === "dangos.glb") return "the dango tray";
-    if (model === "dango_shop.glb") return "the shop's dango counter";
+    if (model === "dango_shop.glb" || model === "dango_on_shop_counter.glb") {
+      return "the shop's dango counter";
+    }
     return object.name.replace(/[_-]+/g, " ") || "the dango";
   }
 
@@ -716,6 +728,10 @@ class DangoSceneViewer extends HTMLElement {
 
   renderFrame() {
     if (!this.isConnected) return;
+    if (!this.inViewport) {
+      this.frameId = 0;
+      return;
+    }
     this.frameId = requestAnimationFrame(() => this.renderFrame());
     this.controls.update();
     this.updateSurfaceEffects(performance.now());
@@ -730,6 +746,7 @@ class DangoSceneViewer extends HTMLElement {
     cancelAnimationFrame(this.orbitFrame);
     window.clearTimeout(this.interactionTimer);
     this.resizeObserver?.disconnect();
+    this.visibilityObserver?.disconnect();
     this.controls?.dispose();
     if (this.modelRoot) this.disposeObject(this.modelRoot);
     this.disposeFlavorHotspots();
